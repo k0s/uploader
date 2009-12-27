@@ -29,6 +29,8 @@ class Get(Handler):
 
     @classmethod
     def match(cls, app, request):
+        if app.query_string and (app.query_string not in request.GET):
+            return False
         return request.method == 'GET'
 
     def __call__(self):
@@ -62,9 +64,7 @@ class SubpathGet(Get):
     
     @classmethod
     def match(cls, app, request):
-        if request.method != 'GET':
-            return False
-        if app.query_string and (app.query_string not in request.GET):
+        if not Get.match(cls, app, request):
             return False
         _path = path(app.directory, request)
         if os.path.exists(_path) and os.path.isdir(_path):
