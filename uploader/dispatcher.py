@@ -19,6 +19,8 @@ class Dispatcher(object):
         for key in self.defaults:
             setattr(self, key, kw.get(key, self.defaults[key]))
         assert os.path.exists(self.directory)
+        if self.app:
+            assert hasattr(self.app, '__call__')
         self.auth = self.auth.lower() == 'true'
         self.subpath = self.subpath.lower() == 'true'
         if self.subpath:
