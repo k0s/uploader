@@ -12,7 +12,8 @@ class Dispatcher(object):
     defaults = { 'directory': None,
                  'auth': 'False',
                  'query_string': None,
-                 'subpath': 'False' }
+                 'subpath': 'False',
+                 'app': None}
 
     def __init__(self, **kw):
         for key in self.defaults:
@@ -38,6 +39,8 @@ class Dispatcher(object):
                 handler = h(self, request)
                 break
         else:
+            if self.app:
+                return self.app(environ, start_response)
             handler = exc.HTTPNotFound
         res = handler()
         return res(environ, start_response)
