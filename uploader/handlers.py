@@ -62,9 +62,9 @@ class SubpathGet(Get):
     
     @classmethod
     def match(cls, app, request):
-        if request.method != 'GET' or not app.query_string:
+        if request.method != 'GET':
             return False
-        if app.query_string not in request.GET:
+        if app.query_string and (app.query_string not in request.GET):
             return False
         _path = path(app.directory, request)
         if os.path.exists(_path) and os.path.isdir(_path):

@@ -24,10 +24,7 @@ class Dispatcher(object):
         self.auth = self.auth.lower() == 'true'
         self.subpath = self.subpath.lower() == 'true'
         if self.subpath:
-            if self.query_string:
-                self.handlers = [ SubpathGet, SubpathPost ]
-            else:
-                self.handlers = [ SubpathPost ]
+            self.handlers = [ SubpathGet, SubpathPost ]
         else:
             self.handlers = [ Get, Post ]
 
