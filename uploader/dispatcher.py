@@ -3,21 +3,30 @@ request dispatcher
 """
 
 import os
-from handlers import Get, Post
+from handlers import Get, Post, SubpathGet, SubpathPost
 from webob import Request, exc
 
 class Dispatcher(object):
 
     ### class level variables
     defaults = { 'directory': None,
-                 'auth': 'False' }
+                 'auth': 'False',
+                 'query_string': None,
+                 'subpath': 'False' }
 
     def __init__(self, **kw):
         for key in self.defaults:
             setattr(self, key, kw.get(key, self.defaults[key]))
-        self.handlers = [ Get, Post ]
         assert os.path.exists(self.directory)
         self.auth = self.auth.lower() == 'true'
+        self.subpath = self.subpath.lower() == 'true'
+        if self.subpath:
+            if self.query_string:
+                self.handlers = [ SubpathGet, SubpathPost ]
+            else:
+                self.handlers = [ SubpathPost ]
+        else:
+            self.handlers = [ Get, Post ]
 
     ### methods dealing with HTTP
     def __call__(self, environ, start_response):
@@ -25,7 +34,7 @@ class Dispatcher(object):
         if self.auth and not request.remote_user:
             return exc.HTTPUnauthorized()(environ, start_response)
         for h in self.handlers:
-            if h.match(request):
+            if h.match(self, request):
                 handler = h(self, request)
                 break
         else:
