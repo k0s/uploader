@@ -6,8 +6,7 @@ version = "0.2.3"
 setup(name='uploader',
       version=version,
       description="a file uploader app",
-      long_description="""
-""",
+      long_description="",
       classifiers=[], # Get strings from http://www.python.org/pypi?%3Aaction=list_classifiers
       author='Ethan Jucovy',
       author_email='',
