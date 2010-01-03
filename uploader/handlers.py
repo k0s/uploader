@@ -64,7 +64,7 @@ class SubpathGet(Get):
     
     @classmethod
     def match(cls, app, request):
-        if not Get.match(cls, app, request):
+        if not Get.match(app, request):
             return False
         _path = path(app.directory, request)
         if os.path.exists(_path) and os.path.isdir(_path):
