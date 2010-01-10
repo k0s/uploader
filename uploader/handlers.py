@@ -82,8 +82,8 @@ class SubpathPost(Post):
 
     def __call__(self):
         fin = self.request.POST['file']
-        _path = path(self.app.directory, request)
-        _path = os.path.join(path, fin.filename)
-        self.write(self, fin, _path)
-        self.redirect(self.link(request.path_info))
+        _path = path(self.app.directory, self.request)
+        _path = os.path.join(_path, fin.filename)
+        self.write(fin, _path)
+        self.redirect(self.link(self.request.path_info))
         
