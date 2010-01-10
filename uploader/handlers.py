@@ -52,7 +52,7 @@ class Post(Handler):
     def __call__(self):
         fin = self.request.POST['file']
         _path = os.path.join(self.app.directory, fin.filename)
-        self.write(self, fin, _path)
+        self.write(fin, _path)
         self.redirect(self.link('/'))
 
 def path(directory, request):
