@@ -18,7 +18,7 @@ class Dispatcher(object):
     def __init__(self, **kw):
         for key in self.defaults:
             setattr(self, key, kw.get(key, self.defaults[key]))
-        assert os.path.exists(self.directory)
+        assert os.path.exists(self.directory), "The base directory %s does not exist; uploader needs it!" % self.directory
         if self.app:
             assert hasattr(self.app, '__call__')
         self.auth = self.auth.lower() == 'true'
