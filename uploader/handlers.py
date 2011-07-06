@@ -20,11 +20,11 @@ class Handler(object):
         return '/'.join(path)
 
     def redirect(self, location):
-        raise exc.HTTPSeeOther(location=location)
+        return exc.HTTPSeeOther(location=location)
 
 class Get(Handler):
 
-    form = """<html><body><form name="upload_form" method="post" enctype="multipart/form-data">
+    form = """<form name="upload_form" method="post" enctype="multipart/form-data">
 <input type="file" name="file"/><input type="submit" value="upload"/></form></body></html>"""
 
     @classmethod
@@ -34,7 +34,11 @@ class Get(Handler):
         return request.method == 'GET'
 
     def __call__(self):
-        return Response(content_type='text/html', body=self.form)
+        form = "<html><body>"
+        if 'uploaded' in self.request.GET:
+            form += '<div>%s uploaded successfully</div>' % self.request.GET['uploaded']
+        form += self.form + '</body></html>'
+        return Response(content_type='text/html', body=form)
 
 class Post(Handler):
 
@@ -53,7 +57,7 @@ class Post(Handler):
         fin = self.request.POST['file']
         _path = os.path.join(self.app.directory, fin.filename)
         self.write(fin, _path)
-        self.redirect(self.link('/'))
+        return self.redirect(self.link('/?uploaded=' + fin.filename))
 
 def path(directory, request):
     if os.sep == '/':
@@ -85,5 +89,5 @@ class SubpathPost(Post):
         _path = path(self.app.directory, self.request)
         _path = os.path.join(_path, fin.filename)
         self.write(fin, _path)
-        self.redirect(self.link(self.request.path_info))
+        return self.redirect(self.link(self.request.path_info))
         
