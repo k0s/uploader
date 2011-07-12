@@ -47,15 +47,15 @@ class Post(Handler):
         return request.method == 'POST'
 
     def write(self, fin, path):
-        assert os.sep not in fin.filename
-        assert '..' not in fin.filename
         fout = file(path, 'w')
         fout.write(fin.file.read())
         fout.close()
 
     def __call__(self):
         fin = self.request.POST['file']
-        _path = os.path.join(self.app.directory, fin.filename)
+        _path = fin.filename.replace('..', '_')
+        _path = _path.replace(os.path.sep, '_')
+        _path = os.path.join(self.app.directory, _path)
         self.write(fin, _path)
         return self.redirect(self.link('/?uploaded=' + fin.filename))
 
