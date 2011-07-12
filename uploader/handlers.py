@@ -53,7 +53,10 @@ class Post(Handler):
 
     def __call__(self):
         fin = self.request.POST['file']
-        _path = fin.filename.replace('..', '_')
+        try:
+            _path = fin.filename.replace('..', '_')
+        except AttributeError: # no file uploaded
+            return self.redirect(self.link('/'))
         _path = _path.replace(os.path.sep, '_')
         _path = os.path.join(self.app.directory, _path)
         self.write(fin, _path)
