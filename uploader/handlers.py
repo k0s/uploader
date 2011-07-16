@@ -37,7 +37,15 @@ class Get(Handler):
         form = "<html><body>"
         if 'uploaded' in self.request.GET:
             form += '<div>%s uploaded successfully</div>' % self.request.GET['uploaded']
-        form += self.form + '</body></html>'
+        form += self.form
+        if self.app.display_contents:
+            contents = os.listdir(self.app.directory)
+            if contents:
+                contents.sort()
+                form += '<div><i>Currently uploaded:<ul><li>' + '</li><li>'.join(contents) + '</li></ul></i></div>'
+            else:
+                form += '<div><i>No files in upload directory</i></div>'
+        form += '</body></html>'
         return Response(content_type='text/html', body=form)
 
 class Post(Handler):
