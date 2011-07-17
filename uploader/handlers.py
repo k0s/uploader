@@ -60,12 +60,21 @@ class Post(Handler):
         fout.close()
 
     def __call__(self):
+
+        # get the file
         fin = self.request.POST['file']
         try:
-            _path = fin.filename.replace('..', '_')
+            _path = fin.filename:
         except AttributeError: # no file uploaded
             return self.redirect(self.link('/'))
-        _path = _path.replace(os.path.sep, '_')
+
+        # don't allow bad filenames
+        illegal = ['..', '<', '&', '>']
+        illegal.append(os.path.sep)
+        for i in illegal:
+            _path = _path.replace(i, '_')
+
+        # write the file + redirect
         _path = os.path.join(self.app.directory, _path)
         self.write(fin, _path)
         return self.redirect(self.link('/?uploaded=' + fin.filename))
