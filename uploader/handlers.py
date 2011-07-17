@@ -64,7 +64,7 @@ class Post(Handler):
         # get the file
         fin = self.request.POST['file']
         try:
-            _path = fin.filename:
+            _path = fin.filename
         except AttributeError: # no file uploaded
             return self.redirect(self.link('/'))
 
