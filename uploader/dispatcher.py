@@ -1,5 +1,5 @@
 """
-request dispatcher
+request dispatcher for uploader
 """
 
 import os
@@ -14,7 +14,8 @@ class Dispatcher(object):
                  'query_string': None,
                  'subpath': False,
                  'display_contents': False,
-                 'app': None}
+                 'app': None,
+                 'log_file': None}
 
     def __init__(self, **kw):
 

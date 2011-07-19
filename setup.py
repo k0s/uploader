@@ -3,7 +3,7 @@ import sys, os
 
 version = "0.2.6"
 
-setup(name='uploader',
+setup(name='UploadView',
       version=version,
       description="a file uploader app",
       long_description="",
