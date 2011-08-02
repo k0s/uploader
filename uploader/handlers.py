@@ -48,7 +48,7 @@ class Get(Handler):
                 form += '<div><i>No files in upload directory</i></div>'
             log_file = self.app.log_file
             if log_file and os.path.exists(log_file):
-                log_contents = file(log_file).read()
+                log_contents = ''.join(reversed(file(log_file).readlines()))
                 form += '<div>Upload log:<pre>%s</pre></div>' % log_contents
         form += '</body></html>'
         return Response(content_type='text/html', body=form)
