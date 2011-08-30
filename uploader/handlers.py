@@ -43,7 +43,7 @@ class Get(Handler):
             contents = os.listdir(self.app.directory)
             if contents:
                 contents.sort()
-                form += '<div><i>Currently uploaded:<ul><li>' + '</li><li>'.join(contents) + '</li></ul></i></div>'
+                form += '<div><i>Currently uploaded:<ul><li>' + '</li><li>'.join([i.decode('utf-8', 'ignore') for i in contents]) + '</li></ul></i></div>'
             else:
                 form += '<div><i>No files in upload directory</i></div>'
             log_file = self.app.log_file
