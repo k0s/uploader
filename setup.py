@@ -16,8 +16,7 @@ setup(name='UploadView',
       include_package_data=True,
       zip_safe=False,
       install_requires=[
-          # -*- Extra requirements: -*-
-         'WebOb',	
+         'WebOb',
          'Paste',
          'PasteScript',
       ],
@@ -26,5 +25,4 @@ setup(name='UploadView',
       [paste.app_factory]
       main = uploader.factory:factory
       """,
-      )
-      
+)
